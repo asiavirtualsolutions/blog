@@ -1,0 +1,50 @@
+---
+---
+{%- assign pages = site.static_files | where: "extname", ".html" | sort: "path" -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asia Virtual Solutions Blog</title>
+<meta name="description" content="Practical SEO tips and guides from Asia Virtual Solutions.">
+<style>
+body{margin:0;font:1.0625rem/1.65 Roboto,system-ui,sans-serif;color:#0d1317;background:#fff}
+header{background:#0d1317;border-bottom:4px solid #7ab80e}
+.wrap{max-width:720px;margin:0 auto;padding:1rem}
+header .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
+header a{color:#fff;text-decoration:none}
+header a:hover{text-decoration:underline}
+.name{font-weight:700}
+h1{font-size:2rem;line-height:1.2;margin:2rem 0 .5rem}
+main a{color:#4a7607}
+ul{list-style:none;padding:0}
+li{border-top:1px solid rgba(13,19,23,.16);padding:.9rem 0;font-size:1.15rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="name" href="{{ '/' | relative_url }}">Asia Virtual Solutions Blog</a>
+<a href="https://asiavirtualsolutions.com/">Official website</a>
+</div></header>
+<main class="wrap">
+<h1>Blog</h1>
+<p>Practical SEO tips and guides from Asia Virtual Solutions.</p>
+{%- assign found = false %}
+<ul>
+{%- for p in pages %}
+{%- if p.path contains "/posts/" %}
+{%- assign found = true %}
+{%- assign words = p.basename | split: "-" %}
+{%- assign last = words | size | minus: 1 %}
+{%- capture name %}{% for w in words limit: last %}{{ w }} {% endfor %}{% endcapture %}
+<li><a href="{{ p.path | relative_url }}">{{ name | strip | capitalize }}</a></li>
+{%- endif %}
+{%- endfor %}
+</ul>
+{%- unless found %}
+<p>The first post is coming soon.</p>
+{%- endunless %}
+</main>
+</body>
+</html>
