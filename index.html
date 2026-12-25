@@ -30,21 +30,27 @@ li{border-top:1px solid rgba(13,19,23,.16);padding:.9rem 0;font-size:1.15rem}
 <main class="wrap">
 <h1>Blog</h1>
 <p>Practical SEO tips and guides from Asia Virtual Solutions.</p>
-{%- assign found = false %}
-<ul>
+{%- comment %} AVS Poster saves each post's title and date in _data/avs_poster. Newest first. {% endcomment -%}
+{%- capture list %}
 {%- for p in pages %}
-{%- if p.path contains "/posts/" %}
-{%- assign found = true %}
-{%- assign words = p.basename | split: "-" %}
+{%- if p.path contains "/posts/" %}{{ site.data.avs_poster[p.basename].date | default: "0" }} {{ p.basename }}|{% endif %}
+{%- endfor %}
+{%- endcapture %}
+{%- assign list = list | strip | split: "|" | sort | reverse %}
+<ul>
+{%- for item in list %}
+{%- assign slug = item | split: " " | last %}
+{%- assign post = site.data.avs_poster[slug] %}
+{%- assign words = slug | split: "-" %}
 {%- assign last = words | size | minus: 1 %}
 {%- capture name %}{% for w in words limit: last %}{{ w }} {% endfor %}{% endcapture %}
-<li><a href="{{ p.path | relative_url }}">{{ name | strip | capitalize }}</a></li>
-{%- endif %}
+{%- assign name = name | strip | capitalize %}
+<li><a href="{{ '/posts/' | append: slug | append: '.html' | relative_url }}">{{ post.title | default: name | escape }}</a></li>
 {%- endfor %}
 </ul>
-{%- unless found %}
+{%- if list.size == 0 %}
 <p>The first post is coming soon.</p>
-{%- endunless %}
+{%- endif %}
 </main>
 </body>
 </html>
